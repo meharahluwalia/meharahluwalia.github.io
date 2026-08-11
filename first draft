@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Trajectory | Space • Engineering • Exploration</title>
+
+    <meta name="description" content="Trajectory — exploring the engineering, missions, and ideas taking humanity beyond Earth.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #05070d;
+            color: #f4f6fb;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* -------------------------
+           STAR BACKGROUND
+        ------------------------- */
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(74, 112, 255, 0.12), transparent 30%),
+                radial-gradient(circle at 80% 70%, rgba(155, 89, 255, 0.10), transparent 30%),
+                #05070d;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            opacity: 0.5;
+            background-image:
+                radial-gradient(circle, white 1px, transparent 1px),
+                radial-gradient(circle, white 1px, transparent 1px);
+            background-size: 120px 120px, 180px 180px;
+            background-position: 10px 20px, 60px 90px;
+        }
+
+        /* -------------------------
+           NAVIGATION
+        ------------------------- */
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            background: rgba(5, 7, 13, 0.75);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+        }
+
+        .logo span {
+            color: #7ea2ff;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #c8ccda;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        /* -------------------------
+           HERO
+        ------------------------- */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 140px 8% 100px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .eyebrow {
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            font-size: 0.75rem;
+            color: #8da8ff;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(4rem, 10vw, 8.5rem);
+            line-height: 0.9;
+            letter-spacing: -6px;
+            margin-bottom: 35px;
+        }
+
+        .hero h1 span {
+            color: transparent;
+            -webkit-text-stroke: 1px #ffffff;
+        }
+
+        .hero p {
+            max-width: 650px;
+            font-size: 1.25rem;
+            color: #aeb4c7;
+            margin-bottom: 40px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 13px 24px;
+            border: 1px solid #7ea2ff;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+            margin-right: 12px;
+        }
+
+        .button:hover {
+            background: #7ea2ff;
+            color: #05070d;
+        }
+
+        .button.secondary {
+            border-color: rgba(255,255,255,0.2);
+            color: #c8ccda;
+        }
+
+        .button.secondary:hover {
+            background: white;
+            color: #05070d;
+        }
+
+        /* -------------------------
+           SECTIONS
+        ------------------------- */
+
+        section {
+            padding: 110px 8%;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .section-label {
+            color: #7ea2ff;
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+        }
+
+        .section-intro {
+            color: #9fa6ba;
+            max-width: 650px;
+            margin-bottom: 55px;
+        }
+
+        /* -------------------------
+           ARTICLE CARDS
+        ------------------------- */
+
+        .articles {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            padding: 30px;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            background: rgba(255,255,255,0.035);
+            border: 1px solid rgba(255,255,255,0.08);
+
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(126,162,255,0.6);
+            background: rgba(126,162,255,0.06);
+        }
+
+        .card-number {
+            color: #68718a;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin: 30px 0 15px;
+        }
+
+        .card p {
+            color: #969daf;
+        }
+
+        .read {
+            color: #8da8ff;
+            text-decoration: none;
+            margin-top: 30px;
+            font-size: 0.9rem;
+        }
+
+        /* -------------------------
+           ENGINEERING
+        ------------------------- */
+
+        .engineering-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .engineering-item {
+            padding: 35px;
+            border-left: 2px solid #7ea2ff;
+            background: rgba(255,255,255,0.025);
+        }
+
+        .engineering-item h3 {
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .engineering-item p {
+            color: #969daf;
+        }
+
+        /* -------------------------
+           JOURNEY
+        ------------------------- */
+
+        .journey {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .journey-text p {
+            color: #aeb4c7;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .timeline {
+            border-left: 1px solid rgba(255,255,255,0.15);
+            padding-left: 35px;
+        }
+
+        .timeline-item {
+            margin-bottom: 45px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            width: 9px;
+            height: 9px;
+            background: #7ea2ff;
+            border-radius: 50%;
+            left: -40px;
+            top: 8px;
+        }
+
+        .timeline-year {
+            color: #7ea2ff;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        .timeline-item h3 {
+            margin: 7px 0;
+        }
+
+        .timeline-item p {
+            color: #8e95a8;
+        }
+
+        /* -------------------------
+           FOOTER
+        ------------------------- */
+
+        footer {
+            padding: 70px 8%;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            text-align: center;
+            color: #73798a;
+        }
+
+        footer strong {
+            color: white;
+            letter-spacing: 3px;
+        }
+
+        /* -------------------------
+           MOBILE
+        ------------------------- */
+
+        @media (max-width: 850px) {
+
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                letter-spacing: -3px;
+            }
+
+            .articles,
+            .engineering-grid,
+            .journey {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 80px 7%;
+            }
+
+            .journey {
+                gap: 50px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <div class="logo">TRAJECTORY<span>.</span></div>
+
+        <ul>
+            <li><a href="#space">Space</a></li>
+            <li><a href="#engineering">Engineering</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#journey">Journey</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- HERO -->
+
+    <header class="hero">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                Space • Engineering • Exploration
+            </div>
+
+            <h1>
+                INTO<br>
+                <span>ORBIT.</span>
+            </h1>
+
+            <p>
+                Exploring the engineering, missions, and ideas
+                that are taking humanity beyond Earth.
+            </p>
+
+            <a href="#space" class="button">
+                Explore
+            </a>
+
+            <a href="#journey" class="button secondary">
+                My Journey
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- SPACE -->
+
+    <section id="space">
+
+        <div class="section-label">
+            01 / Space
+        </div>
+
+        <h2 class="section-title">
+            The universe is<br>worth understanding.
+        </h2>
+
+        <p class="section-intro">
+            From the Space Race to Artemis, from the first satellite
+            to the next generation of lunar exploration — this is where
+            I explore the missions and discoveries that have changed
+            our understanding of space.
+        </p>
+
+
+        <div class="articles">
+
+            <article class="card">
+
+                <div>
+                    <div class="card-number">01</div>
+
+                    <h3>
+                        How Does a Rocket Actually Reach Orbit?
+                    </h3>
+
+                    <p>
+                        An introduction to orbital velocity, thrust,
+                        gravity, and why getting into space is only
+                        the beginning.
+                    </p>
+                </div>
+
+                <a href="#" class="read">
+                    ARTICLE COMING SOON →
+                </a>
+
+            </article>
+
+
+            <article class="card">
+
+                <div>
+                    <div class="card-number">02</div>
+
+                    <h3>
+                        Apollo vs. Artemis
+                    </h3>
+
+                    <p>
+                        Two generations of lunar exploration,
+                        separated by more than fifty years.
+                    </p>
+                </div>
+
+                <a href="#" class="read">
+                    ARTICLE COMING SOON →
+                </a>
+
+            </article>
+
+
+            <article class="card">
+
+                <div>
+                    <div class="card-number">03</div>
+
+                    <h3>
+                        Why Do Satellites Stay in Orbit?
+                    </h3>
+
+                    <p>
+                        What an orbit really is — and why satellites
+                        are constantly falling toward Earth.
+                    </p>
+                </div>
+
+                <a href="#" class="read">
+                    ARTICLE COMING SOON →
+                </a>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ENGINEERING -->
+
+    <section id="engineering">
+
+        <div class="section-label">
+            02 / Engineering
+        </div>
+
+        <h2 class="section-title">
+            Turning impossible<br>into possible.
+        </h2>
+
+        <p class="section-intro">
+            Space exploration isn't magic. It's physics, mathematics,
+            materials, software, propulsion, control systems, and
+            thousands of engineering decisions working together.
+        </p>
+
+
+        <div class="engineering-grid">
+
+            <div class="engineering-item">
+
+                <h3>Propulsion</h3>
+
+                <p>
+                    How chemical rockets produce enough energy to
+                    escape Earth's gravity — and where propulsion
+                    technology goes from here.
+                </p>
+
+            </div>
+
+
+            <div class="engineering-item">
+
+                <h3>Orbital Mechanics</h3>
+
+                <p>
+                    The mathematics behind trajectories, transfers,
+                    launch windows, and getting spacecraft where
+                    they need to go.
+                </p>
+
+            </div>
+
+
+            <div class="engineering-item">
+
+                <h3>Spacecraft Systems</h3>
+
+                <p>
+                    Power, communications, thermal control,
+                    structures, computers, and everything required
+                    to keep a spacecraft alive.
+                </p>
+
+            </div>
+
+
+            <div class="engineering-item">
+
+                <h3>Human Spaceflight</h3>
+
+                <p>
+                    Engineering environments where humans can
+                    survive hundreds of kilometres above Earth —
+                    and eventually millions of kilometres away.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECTS -->
+
+    <section id="projects">
+
+        <div class="section-label">
+            03 / Projects
+        </div>
+
+        <h2 class="section-title">
+            Learning by building.
+        </h2>
+
+        <p class="section-intro">
+            Engineering isn't just about understanding how things work.
+            It's about making something work.
+        </p>
+
+
+        <div class="articles">
+
+            <article class="card">
+
+                <div>
+                    <div class="card-number">PROJECT 01</div>
+
+                    <h3>
+                        Orbital Simulator
+                    </h3>
+
+                    <p>
+                        A future project exploring how spacecraft
+                        trajectories change under different conditions.
+                    </p>
+                </div>
+
+                <a href="#" class="read">
+                    PROJECT COMING SOON →
+                </a>
+
+            </article>
+
+
+            <article class="card">
+
+                <div>
+                    <div class="card-number">PROJECT 02</div>
+
+                    <h3>
+                        Mars Rover Concept
+                    </h3>
+
+                    <p>
+                        Designing a conceptual rover capable of
+                        navigating and collecting scientific data
+                        on the Martian surface.
+                    </p>
+                </div>
+
+                <a href="#" class="read">
+                    PROJECT COMING SOON →
+                </a>
+
+            </article>
+
+
+            <article class="card">
+
+                <div>
+                    <div class="card-number">PROJECT 03</div>
+
+                    <h3>
+                        More to Come
+                    </h3>
+
+                    <p>
+                        This section will grow alongside my
+                        engineering education.
+                    </p>
+                </div>
+
+                <a href="#" class="read">
+                    STAY TUNED →
+                </a>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- JOURNEY -->
+
+    <section id="journey">
+
+        <div class="section-label">
+            04 / My Journey
+        </div>
+
+        <div class="journey">
+
+            <div class="journey-text">
+
+                <h2 class="section-title">
+                    From curiosity<br>to engineering.
+                </h2>
+
+                <p>
+                    I'm starting this website at the beginning
+                    of my engineering journey.
+                </p>
+
+                <p>
+                    I don't have all the answers yet. That's
+                    exactly why I'm building this.
+                </p>
+
+                <p>
+                    This is a place to learn, document what I
+                    discover, and follow that curiosity wherever
+                    it leads.
+                </p>
+
+            </div>
+
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+
+                    <div class="timeline-year">
+                        2026
+                    </div>
+
+                    <h3>
+                        The Beginning
+                    </h3>
+
+                    <p>
+                        Starting engineering and building
+                        Trajectory.
+                    </p>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-year">
+                        NEXT
+                    </div>
+
+                    <h3>
+                        Build. Learn. Explore.
+                    </h3>
+
+                    <p>
+                        Engineering projects, research,
+                        internships, and increasingly ambitious
+                        questions.
+                    </p>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-year">
+                        FUTURE
+                    </div>
+
+                    <h3>
+                        Beyond Earth
+                    </h3>
+
+                    <p>
+                        Wherever engineering and curiosity
+                        eventually lead.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <strong>TRAJECTORY.</strong>
+
+        <p>
+            Space • Engineering • Exploration
+        </p>
+
+        <br>
+
+        <p>
+            Built from Earth, looking outward.
+        </p>
+
+    </footer>
+
+
+</body>
+</html>
